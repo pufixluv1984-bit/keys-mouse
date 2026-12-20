@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keys &amp; Mouse</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@700&display=swap">
+<style>
+html,body{margin:0;background:#111113}
+body{display:flex;justify-content:center;padding:16px;box-sizing:border-box;min-height:100vh}
+.w{--acc:#0a84ff;--ontx:#fff;width:100%;max-width:760px;align-self:flex-start;background:#1c1c1e;border-radius:12px;color:#f2f2f7;font-size:13px;border:1px solid #2c2c2e;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI Variable','Segoe UI',system-ui,sans-serif}
+.top{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.top .n{flex:1;font-weight:600}
+.seg{display:flex;background:#2c2c2e;border-radius:8px;padding:2px;gap:2px}
+.sb{color:#aeaeb2;font-size:12px;padding:5px 12px;border-radius:6px;cursor:pointer;user-select:none;transition:background .15s ease-out,color .15s ease-out}
+.sb.on{background:#636366;color:#fff}
+.sb:active{transform:scale(.97)}
+.seg.sm .sb{padding:5px 8px;font-size:11px;font-weight:600;letter-spacing:.3px}
+.pv{margin:0 14px;border-radius:9px;background:#5b6b7c;display:flex;justify-content:center;align-items:center;padding:12px;min-height:190px;position:relative;overflow:hidden}
+.bgs{position:absolute;right:8px;bottom:8px;display:flex;gap:4px}
+.bgs span{width:12px;height:12px;border-radius:3px;cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.4)}
+.st{position:absolute;left:10px;bottom:7px;font-size:11px;color:rgba(255,255,255,.75);display:flex;align-items:center;gap:6px}
+.st i{width:7px;height:7px;border-radius:50%;background:#ff453a}
+.st.ok i{background:#30d158}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;padding:6px 14px 4px}
+@media(max-width:620px){.cols{grid-template-columns:1fr}}
+.h{font-size:11px;color:#8e8e93;margin:14px 0 2px}
+.o{display:flex;align-items:center;justify-content:space-between;gap:10px;height:36px;border-bottom:1px solid #2c2c2e}
+.o:last-child{border-bottom:none}
+.kc{position:relative;width:44px;height:22px;flex:none;cursor:pointer}
+.kc input{position:absolute;opacity:0;width:0;height:0}
+.kc span{position:absolute;inset:0;border-radius:6px;background:#3a3a3c;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -3px 0 rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:#8e8e93;letter-spacing:.4px;transition:background .12s ease-out,box-shadow .12s ease-out,transform .12s ease-out,color .12s ease-out}
+.kc span:after{content:'OFF'}
+.kc input:checked+span{background:var(--acc);color:var(--ontx);transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(0,0,0,.25),0 0 10px color-mix(in srgb,var(--acc) 40%,transparent)}
+.kc input:checked+span:after{content:'ON'}
+.kc input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}
+.rg{display:flex;align-items:center;gap:8px;width:150px}
+.rg input{flex:1;accent-color:var(--acc);min-width:0}
+.rg b{font-weight:400;color:#aeaeb2;font-size:12px;min-width:34px;text-align:right;font-variant-numeric:tabular-nums}
+.num{width:70px;background:#2c2c2e;border:1px solid #3a3a3c;border-radius:6px;color:#f2f2f7;font:inherit;font-size:12px;padding:3px 6px;text-align:right;font-variant-numeric:tabular-nums}
+.sw{display:flex;gap:5px;align-items:center}
+.cap{position:relative;display:block;width:18px;height:18px;border-radius:5px;cursor:pointer;flex:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -2px 0 rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.08);transition:transform .12s ease-out}
+.cap.on{transform:translateY(2px);outline:2px solid #fff;outline-offset:1px}
+.cap.big{width:22px;height:22px}
+.cap input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
+.cap.custom{background:conic-gradient(#FF453A,#FF9F0A,#FFD60A,#30D158,#64D2FF,#0A84FF,#BF5AF2,#FF453A)}
+.cap.custom:after{content:'';position:absolute;inset:4px;border-radius:3px;background:var(--cc,#0a84ff);box-shadow:0 0 0 1px rgba(0,0,0,.4)}
+.cval{font-size:12px;color:#8e8e93;font-variant-numeric:tabular-nums;text-transform:uppercase}
+.file{display:flex;align-items:center;gap:8px;max-width:190px}
+.file .t{width:30px;height:20px;border-radius:4px;background:#3a3a3c center/cover;flex:none}
+.file label{color:#aeaeb2;font-size:12px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file label:hover{color:#fff}
+.file .x{color:#8e8e93;cursor:pointer;padding:0 2px;display:none}
+.file .x:hover{color:#fff}
+.ft{display:flex;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid #2c2c2e;margin-top:8px}
+.fb{border-radius:7px;font-size:12px;padding:6px 12px;cursor:pointer;user-select:none;white-space:nowrap;transition:transform .1s ease-out}
+.fb:active{transform:scale(.97)}
+.fb.g{box-shadow:inset 0 0 0 1px #3a3a3c;color:#aeaeb2}
+.fb.p{background:var(--acc);color:var(--ontx)}
+.lnk{color:#aeaeb2;font-size:12px;cursor:pointer;user-select:none}.lnk:hover{color:#fff}
+.rm{display:flex;align-items:center;gap:12px}
+.pill{font-size:12px;padding:4px 12px;border-radius:6px;cursor:pointer;user-select:none;background:#3a3a3c;color:#f2f2f7;transition:transform .1s ease-out}
+.pill:active{transform:scale(.97)}
+.pill.on{background:var(--acc);color:var(--ontx)}
+.banner{position:absolute;left:50%;top:8px;transform:translateX(-50%);background:rgba(28,28,30,.92);color:#fff;font-size:12px;padding:6px 12px;border-radius:8px;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.35);display:none;z-index:6}
+.banner.show{display:block}
+.cm{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:20}
+.cm.show{display:flex}
+.cb{background:#1c1c1e;border:1px solid #2c2c2e;border-radius:12px;padding:16px;width:min(560px,calc(100vw - 32px));box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.cb .n{font-weight:600;margin-bottom:4px}
+.cb .hint2{color:#8e8e93;font-size:12px;margin-bottom:12px}
+.cv{position:relative;background:#0e0e10;border-radius:8px;overflow:hidden;height:300px;cursor:grab;touch-action:none;user-select:none}
+.cv.drag{cursor:grabbing}
+.cv img{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;max-width:none}
+.cf{position:absolute;box-shadow:0 0 0 9999px rgba(0,0,0,.6);outline:1.5px solid rgba(255,255,255,.9);border-radius:6px;pointer-events:none}
+.crow{display:flex;align-items:center;gap:10px;margin-top:12px}
+.crow input{flex:1;accent-color:var(--acc)}
+.crow .zl{color:#aeaeb2;font-size:12px}
+.cbt{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+#thumb{cursor:pointer}
+.url{flex:1;min-width:0;text-align:right;color:#8e8e93;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<div class="w" id="win">
+<div class="top"><span class="n">Keys &amp; Mouse</span>
+<div class="seg" id="seg"><div class="sb" role="button" tabindex="0" data-pr="compact" data-i="compact"></div><div class="sb" role="button" tabindex="0" data-pr="extended" data-i="extended"></div></div>
+<div class="seg sm" id="lang"><div class="sb" role="button" tabindex="0" data-l="en">EN</div><div class="sb" role="button" tabindex="0" data-l="ru">RU</div></div></div>
+<div class="pv" id="stage"><div id="pw"></div>
+<div class="banner" id="banner"></div>
+<div class="st" id="st"><i></i><span id="st_t"></span></div>
+<div class="bgs"><span data-bg="#5b6b7c" style="background:#5b6b7c"></span><span data-bg="#22261f" style="background:#22261f"></span><span data-bg="#c9b79a" style="background:#c9b79a"></span></div></div>
+<div class="cols">
+<div>
+<div class="h" data-i="layout"></div>
+<div class="o" id="o_k5"><span data-i="k5"></span><label class="kc"><input type="checkbox" id="k5"><span></span></label></div>
+<div class="o" id="o_frow"><span data-i="frow"></span><label class="kc"><input type="checkbox" id="frow"><span></span></label></div>
+<div class="o"><span data-i="remap"></span><div class="rm"><span id="remap_r" class="lnk" role="button" tabindex="0"></span><span id="edit" class="pill" role="button" tabindex="0"></span></div></div>
+<div class="o"><span data-i="side"></span><label class="kc"><input type="checkbox" id="side"><span></span></label></div>
+<div class="o"><span data-i="combo"></span><label class="kc"><input type="checkbox" id="combo"><span></span></label></div>
+<div class="h" data-i="pad"></div>
+<div class="o"><span data-i="image"></span><div class="file"><div class="t" id="thumb"></div><span id="pad_crop" class="lnk" role="button" tabindex="0" data-i="area"></span><label for="pad_file" id="pad_name"></label><span class="x" id="pad_x" role="button" tabindex="0">✕</span><input type="file" id="pad_file" accept="image/*" hidden></div></div>
+<div class="o"><span data-i="dim"></span><div class="rg"><input type="range" id="pad_dim" min="0" max="90" step="5"><b id="pad_dim_o"></b></div></div>
+<div class="o"><span data-i="trail"></span><div class="rg"><input type="range" id="trail" min="5" max="120" step="5"><b id="trail_o"></b></div></div>
+<div class="o"><span data-i="dist"></span><label class="kc"><input type="checkbox" id="dist"><span></span></label></div>
+<div class="o"><span data-i="dpi"></span><input class="num" type="number" id="dpi" min="100" max="32000" step="50"></div>
+</div>
+<div>
+<div class="h" data-i="color"></div>
+<div class="o"><span data-i="accent"></span><div class="sw"><span id="acc" class="sw"></span><label class="cap custom" id="cust"><input type="color" id="c_on"></label></div></div>
+<div class="o"><span data-i="keys"></span><div class="sw"><span class="cval" id="c_key_v"></span><label class="cap big" id="c_key_c"><input type="color" id="c_key"></label></div></div>
+<div class="o"><span data-i="text"></span><div class="sw"><span class="cval" id="c_txt_v"></span><label class="cap big" id="c_txt_c"><input type="color" id="c_txt"></label></div></div>
+<div class="o"><span data-i="opacity"></span><div class="rg"><input type="range" id="a_key" min="0" max="100"><b id="a_key_o"></b></div></div>
+<div class="o"><span data-i="glow"></span><label class="kc"><input type="checkbox" id="glow"><span></span></label></div>
+<div class="h" data-i="shape"></div>
+<div class="o"><span data-i="depth"></span><div class="rg"><input type="range" id="depth" min="0" max="4"><b id="depth_o"></b></div></div>
+<div class="o"><span data-i="radius"></span><div class="rg"><input type="range" id="rad" min="0" max="14"><b id="rad_o"></b></div></div>
+</div>
+</div>
+<div class="cm" id="cm"><div class="cb">
+<div class="n" data-i="crop"></div><div class="hint2" data-i="crop_hint"></div>
+<div class="cv" id="cv"><img id="cimg" alt=""><div class="cf" id="cf"></div></div>
+<div class="crow"><span class="zl">−</span><input type="range" id="cz" min="1" max="5" step="0.01" value="1"><span class="zl">+</span></div>
+<div class="cbt"><div class="fb g" role="button" tabindex="0" id="cno" data-i="cancel"></div><div class="fb p" role="button" tabindex="0" id="cok" data-i="apply"></div></div>
+</div></div>
+<div class="ft"><div class="fb g" role="button" tabindex="0" id="reset" data-i="reset"></div><span class="url" id="url"></span><div class="fb p" role="button" tabindex="0" id="copy" data-i="copy"></div></div>
+</div>
+<script src="/widget.js"></script>
+<script>
+var $ = function (id) { return document.getElementById(id); };
+var T = {
+  en: { compact: 'Compact', extended: 'Extended', layout: 'Layout', k5: 'Key 5', frow: 'F-key row', side: 'Mouse buttons 4 / 5', combo: 'Scroll counter', pad: 'Mouse pad', image: 'Image', choose: 'Choose…', dim: 'Dim image', trail: 'Trail length', dist: 'Distance', dpi: 'Mouse DPI', color: 'Color', accent: 'Highlight', keys: 'Keys', text: 'Text', opacity: 'Key opacity', glow: 'Glow', shape: 'Shape', size: 'Size', depth: 'Depth', radius: 'Corner radius', reset: 'Reset', copy: 'Copy OBS link', copied: 'Copied', custom: 'Custom color', crop: 'Pad image', crop_hint: 'Drag to move, scroll or use the slider to zoom', cancel: 'Cancel', apply: 'Apply', thumb_title: 'Change area', area: 'Area', remap: 'Replace keys', edit: 'Change', done: 'Done', edit_hint: 'Click the key you want to replace', key_title: 'Click to replace', restore: 'Restore all', pick: 'Press the new key for "{k}". Esc cancels', live: 'Press any key or move the mouse', admin: ' runs as administrator: right-click the tray icon → Restart as administrator', off: 'Helper is not running. Start KeysMouse.exe',
+    cn: { '#0a84ff': 'Blue', '#e5e5ea': 'Graphite', '#30d158': 'Green', '#64d2ff': 'Cyan', '#ff9f0a': 'Orange', '#ff453a': 'Red', '#bf5af2': 'Purple' } },
+  ru: { compact: 'Компактный', extended: 'Расширенный', layout: 'Раскладка', k5: 'Клавиша 5', frow: 'F-ряд', side: 'Кнопки мыши 4 / 5', combo: 'Счётчик колёсика', pad: 'Коврик', image: 'Картинка', choose: 'Выбрать…', dim: 'Затемнение', trail: 'Длина хвоста', dist: 'Метры', dpi: 'DPI мыши', color: 'Цвет', accent: 'Подсветка', keys: 'Клавиши', text: 'Текст', opacity: 'Прозрачность', glow: 'Свечение', shape: 'Форма', size: 'Размер', depth: 'Объём', radius: 'Скругление', reset: 'Сбросить', copy: 'Скопировать ссылку для OBS', copied: 'Скопировано', custom: 'Свой цвет', crop: 'Картинка коврика', crop_hint: 'Тащи, чтобы выбрать область. Колёсико или ползунок — зум', cancel: 'Отмена', apply: 'Применить', thumb_title: 'Изменить область', area: 'Область', remap: 'Замена клавиш', edit: 'Изменить', done: 'Готово', edit_hint: 'Кликни по клавише, которую хочешь заменить', key_title: 'Нажми, чтобы заменить', restore: 'Вернуть все', pick: 'Нажми новую клавишу вместо «{k}». Esc — отмена', live: 'Нажми клавишу или двинь мышь', admin: ' запущен от администратора: ПКМ по иконке в трее → «Перезапустить от администратора»', off: 'Программа не запущена. Запусти KeysMouse.exe',
+    cn: { '#0a84ff': 'Синий', '#e5e5ea': 'Графит', '#30d158': 'Зелёный', '#64d2ff': 'Голубой', '#ff9f0a': 'Оранжевый', '#ff453a': 'Красный', '#bf5af2': 'Фиолетовый' } }
+};
+var ACC = ['#0a84ff', '#e5e5ea', '#30d158', '#64d2ff', '#ff9f0a', '#ff453a', '#bf5af2'];
+var CHECKS = ['k5', 'frow', 'side', 'combo', 'dist', 'glow'];
+var RANGES = ['pad_dim', 'trail', 'a_key', 'depth', 'rad', 'dpi'];
+var COLORS = ['c_on', 'c_key', 'c_txt'];
+var cfg = Object.assign({}, KM.DEFAULTS);
+var hasPad = false, online = false, adminApp = '';
+var overlayUrl = location.origin + '/overlay';
+var picking = null, pickLabel = '', editing = false;
+var w = new KM.Widget($('pw'), { onKeyClick: function (slot, label) {
+  if (picking === slot) picking = null; else { picking = slot; pickLabel = label; }
+  editing = true;
+  w.setPicking(picking, true); render();
+} });
+function setEditing(on) { editing = on; if (!on) picking = null; w.setPicking(picking, on); render(); }
+
+function lang() { return cfg.lang || ((navigator.language || '').toLowerCase().indexOf('ru') === 0 ? 'ru' : 'en'); }
+
+function render() {
+  var t = T[lang()];
+  document.documentElement.lang = lang();
+  document.querySelectorAll('[data-i]').forEach(function (e) { e.textContent = t[e.dataset.i]; });
+  $('pad_name').textContent = hasPad ? (lang() === 'ru' ? 'Своя картинка' : 'Custom image') : t.choose;
+  $('pad_x').style.display = hasPad ? 'inline' : 'none';
+  $('thumb').title = hasPad ? t.thumb_title : ''; $('pad_crop').style.display = hasPad ? '' : 'none';
+  $('cust').title = t.custom;
+  $('c_on').setAttribute('aria-label', t.custom); $('c_key').setAttribute('aria-label', t.keys); $('c_txt').setAttribute('aria-label', t.text);
+  $('st_t').textContent = !online ? t.off : adminApp ? adminApp + t.admin : t.live; $('st').classList.toggle('ok', online && !adminApp);
+  var nr = Object.keys(cfg.remap || {}).length;
+  $('remap_r').textContent = nr ? t.restore + ' (' + nr + ')' : ''; $('remap_r').style.display = nr ? '' : 'none';
+  $('edit').textContent = editing ? t.done : t.edit; $('edit').classList.toggle('on', editing);
+  var b = $('banner'); b.classList.toggle('show', editing);
+  b.textContent = picking ? t.pick.replace('{k}', pickLabel) : t.edit_hint;
+  w.keyTitle = t.key_title;
+  for (var kn in w.keys) w.keys[kn].title = t.key_title;
+  $('url').textContent = overlayUrl;
+  document.querySelectorAll('#lang .sb').forEach(function (b) { b.classList.toggle('on', b.dataset.l === lang()); });
+  document.querySelectorAll('#seg .sb').forEach(function (b) { b.classList.toggle('on', b.dataset.pr === cfg.preset); });
+  $('o_k5').style.display = cfg.preset === 'extended' ? 'none' : 'flex';
+  $('o_frow').style.display = cfg.preset === 'extended' ? 'flex' : 'none';
+  CHECKS.forEach(function (id) { $(id).checked = !!cfg[id]; });
+  RANGES.forEach(function (id) { $(id).value = cfg[id]; });
+  COLORS.forEach(function (id) { $(id).value = cfg[id]; });
+  ['a_key', 'pad_dim'].forEach(function (i) { $(i + '_o').textContent = cfg[i] + '%'; });
+  ['trail', 'depth', 'rad'].forEach(function (i) { $(i + '_o').textContent = cfg[i]; });
+  var win = $('win');
+  win.style.setProperty('--acc', cfg.c_on); win.style.setProperty('--ontx', KM.onText(cfg.c_on));
+  var box = $('acc'); box.innerHTML = ''; var hit = false;
+  ACC.forEach(function (a) {
+    var s = document.createElement('span'), on = a === cfg.c_on.toLowerCase();
+    if (on) hit = true;
+    s.className = 'cap' + (on ? ' on' : ''); s.style.background = a; s.title = t.cn[a];
+    s.onclick = function () { set({ c_on: a }); };
+    box.appendChild(s);
+  });
+  $('cust').classList.toggle('on', !hit); $('cust').style.setProperty('--cc', cfg.c_on);
+  $('c_key_c').style.background = cfg.c_key; $('c_txt_c').style.background = cfg.c_txt;
+  $('c_key_v').textContent = cfg.c_key; $('c_txt_v').textContent = cfg.c_txt;
+}
+
+var saveT = 0, lastLocal = 0;
+function set(patch, rebuild) {
+  Object.assign(cfg, patch);
+  lastLocal = Date.now();
+  render();
+  if (rebuild !== false) w.setConfig(cfg);
+  clearTimeout(saveT);
+  saveT = setTimeout(function () {
+    fetch('/config', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cfg) }).catch(function () {});
+  }, 150);
+}
+
+function act(el, fn) { el.addEventListener('click', fn); el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } }); }
+
+document.querySelectorAll('#seg .sb').forEach(function (b) {
+  act(b, function () { var p = { preset: b.dataset.pr }; if (b.dataset.pr === 'extended' && cfg.preset !== 'extended') p.side = true; set(p); });
+});
+document.querySelectorAll('#lang .sb').forEach(function (b) { act(b, function () { set({ lang: b.dataset.l }, false); }); });
+CHECKS.forEach(function (id) { $(id).addEventListener('change', function () { var p = {}; p[id] = $(id).checked; set(p); }); });
+RANGES.forEach(function (id) { $(id).addEventListener('input', function () { var v = +$(id).value; if (id === 'dpi' && !(v >= 100)) return; var p = {}; p[id] = v; set(p); }); });
+COLORS.forEach(function (id) { $(id).addEventListener('input', function () { var p = {}; p[id] = $(id).value; set(p); }); });
+document.querySelectorAll('[data-bg]').forEach(function (b) { b.onclick = function () { $('stage').style.background = b.dataset.bg; }; });
+
+function showPad(v) {
+  hasPad = !!v;
+  var url = v ? '/pad?v=' + v : null;
+  $('thumb').style.backgroundImage = url ? 'url(' + url + ')' : '';
+  w.setPad(url); render();
+}
+// ---- crop: pick the visible area and zoom of the pad image, saved already cropped
+var srcUrl = null, crop = null;
+function openCrop(url) {
+  var pr = w.padEl ? w.padEl.getBoundingClientRect() : { width: 4, height: 3 };
+  var img = $('cimg');
+  img.onload = function () {
+    $('cm').classList.add('show');
+    var cv = $('cv'), W = cv.clientWidth, H = cv.clientHeight, a = pr.width / pr.height;
+    var fw = Math.min(W - 40, (H - 40) * a), fh = fw / a;
+    var f = { x: (W - fw) / 2, y: (H - fh) / 2, w: fw, h: fh };
+    var cf = $('cf'); cf.style.left = f.x + 'px'; cf.style.top = f.y + 'px'; cf.style.width = fw + 'px'; cf.style.height = fh + 'px';
+    var base = Math.max(fw / img.naturalWidth, fh / img.naturalHeight); // smallest scale that still fills the frame
+    crop = { f: f, base: base, z: 1, x: 0, y: 0, iw: img.naturalWidth, ih: img.naturalHeight };
+    crop.x = f.x + (fw - img.naturalWidth * base) / 2; crop.y = f.y + (fh - img.naturalHeight * base) / 2;
+    $('cz').value = 1; drawCrop();
+  };
+  img.src = url;
+}
+function clampCrop() {
+  var s = crop.base * crop.z, f = crop.f;
+  crop.x = Math.min(f.x, Math.max(f.x + f.w - crop.iw * s, crop.x));
+  crop.y = Math.min(f.y, Math.max(f.y + f.h - crop.ih * s, crop.y));
+}
+function drawCrop() { clampCrop(); $('cimg').style.transform = 'translate(' + crop.x + 'px,' + crop.y + 'px) scale(' + crop.base * crop.z + ')'; }
+function zoomTo(z, cx, cy) {
+  z = Math.min(5, Math.max(1, z));
+  var s0 = crop.base * crop.z, s1 = crop.base * z;
+  if (cx == null) { cx = crop.f.x + crop.f.w / 2; cy = crop.f.y + crop.f.h / 2; }
+  crop.x = cx - (cx - crop.x) * s1 / s0; crop.y = cy - (cy - crop.y) * s1 / s0;
+  crop.z = z; $('cz').value = z; drawCrop();
+}
+(function () {
+  var cv = $('cv'), d = null;
+  cv.addEventListener('pointerdown', function (e) { d = { x: e.clientX, y: e.clientY }; cv.setPointerCapture(e.pointerId); cv.classList.add('drag'); });
+  cv.addEventListener('pointermove', function (e) { if (!d || !crop) return; crop.x += e.clientX - d.x; crop.y += e.clientY - d.y; d = { x: e.clientX, y: e.clientY }; drawCrop(); });
+  cv.addEventListener('pointerup', function () { d = null; cv.classList.remove('drag'); });
+  cv.addEventListener('wheel', function (e) {
+    e.preventDefault(); if (!crop) return;
+    var r = cv.getBoundingClientRect();
+    zoomTo(crop.z * (e.deltaY < 0 ? 1.1 : 1 / 1.1), e.clientX - r.left, e.clientY - r.top);
+  }, { passive: false });
+  $('cz').addEventListener('input', function () { if (crop) zoomTo(+$('cz').value); });
+})();
+function closeCrop() { $('cm').classList.remove('show'); crop = null; }
+act($('cno'), closeCrop);
+$('cm').addEventListener('click', function (e) { if (e.target === $('cm')) closeCrop(); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && crop) closeCrop(); });
+act($('cok'), function () {
+  if (!crop) return;
+  var s = crop.base * crop.z, f = crop.f;
+  var sx = (f.x - crop.x) / s, sy = (f.y - crop.y) / s, sw = f.w / s, sh = f.h / s;
+  var ow = Math.min(1200, Math.round(sw)), oh = Math.round(ow * f.h / f.w); // never upscale, keep it light
+  var c = document.createElement('canvas'); c.width = ow; c.height = oh;
+  var x = c.getContext('2d'); x.imageSmoothingQuality = 'high';
+  x.drawImage($('cimg'), sx, sy, sw, sh, 0, 0, ow, oh);
+  closeCrop();
+  var src = pendingSrc; pendingSrc = null;
+  c.toBlob(function (b) {
+    if (!b) return;
+    var post = function () { return fetch('/pad', { method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: b }); };
+    (src ? fetch('/pad/src', { method: 'POST', headers: { 'Content-Type': src.type }, body: src }).then(post) : post()).catch(function () {});
+  }, 'image/jpeg', 0.9);
+});
+$('pad_file').addEventListener('change', function (e) {
+  var f = e.target.files[0]; e.target.value = '';
+  if (!f || f.type.indexOf('image/') !== 0) return;
+  if (srcUrl) URL.revokeObjectURL(srcUrl);
+  srcUrl = URL.createObjectURL(f); pendingSrc = f;
+  openCrop(srcUrl);
+});
+// the original is stored only when a crop is applied, so Cancel leaves everything as it was
+var pendingSrc = null;
+function recrop() { if (hasPad) { pendingSrc = null; openCrop('/pad/src?v=' + Date.now()); } }
+act($('thumb'), recrop); act($('pad_crop'), recrop);
+act($('pad_x'), function () { fetch('/pad', { method: 'DELETE' }).catch(function () {}); });
+act($('remap_r'), function () { if (Object.keys(cfg.remap || {}).length) set({ remap: {} }); });
+act($('edit'), function () { setEditing(!editing); });
+act($('reset'), function () { var l = cfg.lang, p = cfg.preset; cfg = Object.assign({}, KM.DEFAULTS, { lang: l, preset: p }); set({}); });
+act($('copy'), function () {
+  var done = function () { $('copy').textContent = T[lang()].copied; setTimeout(function () { $('copy').textContent = T[lang()].copy; }, 1200); };
+  if (navigator.clipboard) navigator.clipboard.writeText(overlayUrl).then(done, function () {});
+});
+
+KM.loadConfig().then(function (c) {
+  cfg = Object.assign({}, KM.DEFAULTS, c);
+  w.setConfig(cfg); render();
+});
+fetch('/pad', { cache: 'no-store' }).then(function (r) { if (r.ok) showPad(Date.now()); }).catch(function () {});
+KM.connect(function (m) {
+  if (picking && m.t === 'k' && m.d === 1) {
+    var slot = picking; picking = null; w.setPicking(null);
+    if (m.sc === 1) { render(); return; }  // Esc: cancel this key
+    var rm = Object.assign({}, cfg.remap);
+    if ((KM.SLOT_SC[slot] || []).indexOf(m.sc) >= 0) delete rm[slot]; else rm[slot] = m.sc;
+    set({ remap: rm });
+    return;
+  }
+  if (m.t === 'pad') showPad(m.v);
+  else if (m.t === 'admin') { adminApp = m.app; render(); }
+  else if (m.t === 'cfg') {
+    // another settings window (OBS dock or browser) changed something: follow it
+    var next = Object.assign({}, KM.DEFAULTS, m.cfg);
+    if (Date.now() - lastLocal > 1000 && JSON.stringify(next) !== JSON.stringify(cfg)) { cfg = next; w.setConfig(cfg); render(); }
+  }
+  else w.handle(m);
+}, function (on) { online = on; if (!on) adminApp = ''; render(); });
+render();
+</script>
+</body>
+</html>

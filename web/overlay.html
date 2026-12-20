@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Keys &amp; Mouse overlay</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@700&display=swap">
+<style>html,body{margin:0;background:transparent;overflow:hidden}</style>
+</head>
+<body>
+<div id="w"></div>
+<script src="/widget.js"></script>
+<script>
+var w = new KM.Widget(document.getElementById('w'), { fit: true });
+KM.loadConfig().then(function (c) { w.setConfig(c); });
+fetch('/pad', { cache: 'no-store' }).then(function (r) { if (r.ok) w.setPad('/pad?v=' + Date.now()); }).catch(function () {});
+KM.connect(function (m) {
+  if (m.t === 'cfg') w.setConfig(m.cfg);
+  else if (m.t === 'pad') w.setPad(m.v ? '/pad?v=' + m.v : null);
+  else w.handle(m);
+});
+</script>
+</body>
+</html>
